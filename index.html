@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BINISHA — Luxury Beauty Salon &amp; Spa</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Pinyon Script (Ornate B), Cinzel (Crisp INISHA), Playfair Display & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0A0A0A',
+                        charcoal: '#121212',
+                        cream: '#FAF6EE',
+                        gold: {
+                            light: '#F3E5AB',
+                            DEFAULT: '#D4AF37',
+                            dark: '#AA7C11',
+                            b: '#E5C158',
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Pinyon Script"', 'cursive'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base matte black luxury styling */
+        body {
+            background-color: #0A0A0A;
+            color: #FAF6EE;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Solid metallic gold text utility (no background-clip or transparent fill anywhere) */
+        .text-gold-solid {
+            color: #F3E5AB;
+            text-shadow: 0 2px 12px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Metallic gold button gradient */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #AA7C11 100%);
+            background-size: 200% auto;
+            color: #0A0A0A;
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background-position: right center;
+            box-shadow: 0 0 24px rgba(212, 175, 55, 0.45);
+            transform: translateY(-2px);
+        }
+
+        /* Sleek dark-glass luxury cards */
+        .luxury-card {
+            background: linear-gradient(165deg, rgba(22, 22, 22, 0.96) 0%, rgba(12, 12, 12, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .luxury-card:hover {
+            border-color: rgba(243, 229, 171, 0.65);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.14);
+            transform: translateY(-3px);
+        }
+
+        /* Ambient golden radial glow */
+        .ambient-glow {
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.13) 0%, rgba(10, 10, 10, 0) 65%);
+        }
+
+        /*
+         * BINISHA Wordmark & Animated Golden Lotus Positioning
+         * Pure solid metallic gold colors (#E5C158 / #F3E5AB) with overflow: visible
+         * and explicit inline-block alignment on every single letter.
+         */
+        .binisha-wordmark {
+            display: inline-flex;
+            align-items: baseline;
+            justify-content: center;
+            overflow: visible;
+            padding-top: 38px;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .binisha-b {
+            color: #E5C158;
+            font-family: 'Pinyon Script', cursive;
+            font-size: 4.5rem;
+            line-height: 1;
+            margin-right: 2px;
+            display: inline-block;
+            overflow: visible;
+            text-shadow: 0 2px 16px rgba(212, 175, 55, 0.28);
+        }
+
+        .ini-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: baseline;
+            overflow: visible;
+        }
+
+        .binisha-letter {
+            color: #F3E5AB;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 2.5rem;
+            letter-spacing: 0.12em;
+            display: inline-block;
+            line-height: 1;
+            overflow: visible;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 2px 14px rgba(212, 175, 55, 0.22);
+        }
+
+        .lotus-floater {
+            position: absolute;
+            bottom: 94%;
+            left: 0%;
+            width: 30px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 2;
+            animation: lotusGlideI1ToI2 4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.65));
+        }
+
+        /* Smooth horizontal glide from directly above 1st 'I' to 2nd 'I' */
+        @keyframes lotusGlideI1ToI2 {
+            0%, 8% {
+                left: 0%;
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.55));
+            }
+            27% {
+                transform: translateY(-5px) scale(1.06);
+                filter: drop-shadow(0 0 12px rgba(243, 229, 171, 0.85));
+            }
+            46%, 54% {
+                left: calc(100% - 26px);
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.55));
+            }
+            73% {
+                transform: translateY(-5px) scale(1.06);
+                filter: drop-shadow(0 0 12px rgba(243, 229, 171, 0.85));
+            }
+            92%, 100% {
+                left: 0%;
+                transform: translateY(0px) scale(1);
+                filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.55));
+            }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.75s ease forwards;
+        }
+
+        /* Toast & Modal transitions */
+        .toast-show {
+            opacity: 1 !important;
+            transform: translate(-50%, 0) !important;
+            pointer-events: auto !important;
+        }
+        .modal-open {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+        }
+        .modal-open .modal-panel {
+            transform: scale(1) translateY(0) !important;
+        }
+
+        /* Mobile scale adjustments for the hero wordmark */
+        @media (max-width: 420px) {
+            .binisha-b { font-size: 3.6rem; }
+            .binisha-letter { font-size: 2rem; letter-spacing: 0.1em; }
+            .lotus-floater { width: 26px; height: 18px; }
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-cream antialiased selection:bg-gold selection:text-obsidian">
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-obsidian/92 border-b border-gold/20">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-13 py-2 flex items-center justify-between">
+            <!-- Mini Wordmark Logo (solid gold, inline-block letters) -->
+            <a href="#top" class="inline-flex items-baseline leading-none overflow-visible" aria-label="BINISHA Home">
+                <span class="font-script text-3xl pr-0.5 inline-block overflow-visible" style="color: #E5C158;">B</span>
+                <span class="font-cinzel text-base font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">I</span>
+                <span class="font-cinzel text-base font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">N</span>
+                <span class="font-cinzel text-base font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">I</span>
+                <span class="font-cinzel text-base font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">S</span>
+                <span class="font-cinzel text-base font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">H</span>
+                <span class="font-cinzel text-base font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">A</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 text-[11px] tracking-[0.18em] uppercase text-neutral-300">
+                <a href="#reviews" class="hover:text-gold-light transition-colors">Review Drafts</a>
+                <a href="#services" class="hover:text-gold-light transition-colors">Services</a>
+                <a href="#contact" class="hover:text-gold-light transition-colors">Contact</a>
+            </nav>
+
+            <!-- Direct Google Review CTA -->
+            <a
+                href="https://search.google.com/local/writereview?placeid=ChIJc6bQs0UDDTkR3xMrHrW0N4k"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.04em] whitespace-nowrap"
+            >
+                Review us on Google
+            </a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section featuring the exact BINISHA logo & Animated Golden Lotus -->
+        <section class="relative flex items-center justify-center px-4 sm:px-6 pt-8 pb-6 overflow-visible">
+            <div class="ambient-glow absolute inset-0 pointer-events-none"></div>
+
+            <div class="relative z-10 max-w-4xl mx-auto text-center flex flex-col items-center fade-in-up">
+                <p class="text-[11px] uppercase tracking-[0.34em] text-gold-light/85 mb-2">
+                    Luxury Beauty Salon &amp; Spa
+                </p>
+
+                <!-- BINISHA Wordmark with Animated Golden Lotus gliding between 1st 'I' and 2nd 'I' -->
+                <div class="binisha-wordmark select-none mb-3" aria-label="BINISHA">
+                    <span class="binisha-b">B</span><span class="ini-wrap"><svg class="lotus-floater" viewBox="0 0 100 68" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="lotusGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F3E5AB"/>
+                                    <stop offset="48%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#AA7C11"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Outer left petal -->
+                            <path d="M50 58 C34 56, 12 46, 6 24 C19 26, 34 38, 44 54 Z" fill="url(#lotusGoldGrad)" opacity="0.92"/>
+                            <!-- Outer right petal -->
+                            <path d="M50 58 C66 56, 88 46, 94 24 C81 26, 66 38, 56 54 Z" fill="url(#lotusGoldGrad)" opacity="0.92"/>
+                            <!-- Inner left petal -->
+                            <path d="M48 56 C32 48, 22 31, 24 11 C36 18, 44 35, 48 52 Z" fill="url(#lotusGoldGrad)"/>
+                            <!-- Inner right petal -->
+                            <path d="M52 56 C68 48, 78 31, 76 11 C64 18, 56 35, 52 52 Z" fill="url(#lotusGoldGrad)"/>
+                            <!-- Center blooming petal -->
+                            <path d="M50 56 C36 42, 36 18, 50 3 C64 18, 64 42, 50 56 Z" fill="url(#lotusGoldGrad)"/>
+                            <!-- Delicate silhouette cutout inside center petal -->
+                            <path d="M50 18 C46.5 23, 45.5 28, 47.5 34 C48.5 36.5, 48.2 39.5, 46.5 42 C48 44, 52 44, 53.5 42 C51.8 39.5, 51.5 36.5, 52.5 34 C54.5 28, 53.5 23, 50 18 Z" fill="#0A0A0A"/>
+                            <!-- Curved golden stem base -->
+                            <path d="M30 61 C42 66, 58 66, 70 61" stroke="url(#lotusGoldGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg><span class="binisha-letter">I</span><span class="binisha-letter">N</span><span class="binisha-letter">I</span></span><span class="binisha-letter">S</span><span class="binisha-letter">H</span><span class="binisha-letter">A</span>
+                </div>
+
+                <!-- Tagline -->
+                <p class="font-serif italic text-sm sm:text-base text-neutral-300 max-w-xl leading-snug mb-4">
+                    Where timeless beauty artistry meets warm, personalized hospitality. Share your glowing experience on Google in one click.
+                </p>
+
+                <!-- Hero Actions -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="#reviews" class="btn-gold px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.12em]">
+                        Choose a Review Draft
+                    </a>
+                    <a
+                        href="https://search.google.com/local/writereview?placeid=ChIJc6bQs0UDDTkR3xMrHrW0N4k"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-5 py-2 rounded-full border border-gold/45 hover:border-gold text-gold-light text-xs font-medium tracking-[0.04em] transition-all hover:bg-gold/10"
+                    >
+                        Review us on Google
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 Ready-to-Use Review Drafts Section -->
+        <section id="reviews" class="py-6 px-4 sm:px-6 border-t border-gold/15 bg-charcoal/50">
+            <div class="max-w-6xl mx-auto">
+                <!-- Section Header -->
+                <div class="text-center max-w-2xl mx-auto mb-5">
+                    <p class="text-[11px] uppercase tracking-[0.3em] text-gold mb-1">Share Your Glow</p>
+                    <h2 class="font-cinzel text-xl sm:text-2xl font-semibold tracking-[0.08em] text-gold-solid mb-1.5">
+                        6 Ready-to-Use Review Drafts
+                    </h2>
+                    <div class="w-16 h-[1px] bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-2"></div>
+                    <p class="text-xs sm:text-sm text-neutral-400 font-light">
+                        Tap <span class="text-gold-light font-medium">Copy Draft</span> on any review below to copy it instantly and open our Google Review prompt.
+                    </p>
+                </div>
+
+                <!-- 6 Review Draft Cards Grid (JS-populated) -->
+                <div id="reviewCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <!-- Populated via JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Compact Signature Services Strip -->
+        <section id="services" class="py-6 px-4 sm:px-6 border-t border-gold/15">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
+                    <div class="luxury-card rounded-xl p-3.5">
+                        <p class="text-gold text-sm mb-1">✦</p>
+                        <h3 class="font-cinzel text-xs sm:text-sm tracking-wider text-gold-light mb-0.5">Hair Styling &amp; Color</h3>
+                        <p class="text-[11px] text-neutral-400 font-light">Cuts, Color &amp; Keratin Spa</p>
+                    </div>
+                    <div class="luxury-card rounded-xl p-3.5">
+                        <p class="text-gold text-sm mb-1">✦</p>
+                        <h3 class="font-cinzel text-xs sm:text-sm tracking-wider text-gold-light mb-0.5">Bridal &amp; Party Makeup</h3>
+                        <p class="text-[11px] text-neutral-400 font-light">HD, Airbrush &amp; Glam</p>
+                    </div>
+                    <div class="luxury-card rounded-xl p-3.5">
+                        <p class="text-gold text-sm mb-1">✦</p>
+                        <h3 class="font-cinzel text-xs sm:text-sm tracking-wider text-gold-light mb-0.5">Luxury Facials &amp; Skincare</h3>
+                        <p class="text-[11px] text-neutral-400 font-light">Glow Rituals &amp; Hydration</p>
+                    </div>
+                    <div class="luxury-card rounded-xl p-3.5">
+                        <p class="text-gold text-sm mb-1">✦</p>
+                        <h3 class="font-cinzel text-xs sm:text-sm tracking-wider text-gold-light mb-0.5">Manicure &amp; Pedicure</h3>
+                        <p class="text-[11px] text-neutral-400 font-light">Spa Nails &amp; Relaxation</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Compact Footer -->
+    <footer id="contact" class="border-t border-gold/20 bg-charcoal py-5 px-4 sm:px-6">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <div>
+                <div class="inline-flex items-baseline leading-none mb-0.5 overflow-visible">
+                    <span class="font-script text-2xl pr-0.5 inline-block overflow-visible" style="color: #E5C158;">B</span>
+                    <span class="font-cinzel text-sm font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">I</span>
+                    <span class="font-cinzel text-sm font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">N</span>
+                    <span class="font-cinzel text-sm font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">I</span>
+                    <span class="font-cinzel text-sm font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">S</span>
+                    <span class="font-cinzel text-sm font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">H</span>
+                    <span class="font-cinzel text-sm font-semibold tracking-[0.14em] inline-block overflow-visible" style="color: #F3E5AB;">A</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-[0.22em] text-neutral-400">Luxury Beauty Salon &amp; Spa</p>
+            </div>
+
+            <a
+                href="https://search.google.com/local/writereview?placeid=ChIJc6bQs0UDDTkR3xMrHrW0N4k"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold px-5 py-2 rounded-full text-xs font-semibold tracking-[0.04em]"
+            >
+                Review us on Google
+            </a>
+        </div>
+        <div class="max-w-6xl mx-auto mt-3 pt-3 border-t border-gold/10 text-center text-[11px] text-neutral-500 tracking-wider">
+            &copy; <span id="currentYear">2026</span> BINISHA Beauty Salon &amp; Spa. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Animated "Copied!" Toast Notification -->
+    <div
+        id="copiedToast"
+        role="status"
+        aria-live="polite"
+        class="fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-[60] transition-all duration-300 ease-out"
+    >
+        <div class="flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-charcoal border border-gold shadow-[0_10px_30px_rgba(212,175,55,0.35)]">
+            <span class="w-5 h-5 rounded-full bg-gold flex items-center justify-center text-obsidian">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </span>
+            <span class="text-xs font-semibold tracking-[0.12em] uppercase text-gold-light">Copied!</span>
+        </div>
+    </div>
+
+    <!-- Elegant "Review us on Google" Popup Modal -->
+    <div
+        id="reviewModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="reviewModalTitle"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+    >
+        <div class="modal-panel luxury-card w-full max-w-md rounded-2xl p-6 sm:p-7 text-center transform scale-95 translate-y-4 transition-all duration-300 shadow-[0_24px_70px_rgba(0,0,0,0.85)] relative">
+            <!-- Close Icon Button -->
+            <button
+                id="modalCloseIcon"
+                type="button"
+                aria-label="Close modal"
+                class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full border border-gold/25 hover:border-gold/70 flex items-center justify-center text-neutral-400 hover:text-gold-light transition-colors"
+            >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+
+            <!-- Golden Checkmark Badge -->
+            <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/60 flex items-center justify-center mx-auto mb-4 shadow-[0_0_24px_rgba(212,175,55,0.25)]">
+                <svg class="w-6 h-6 text-gold-light" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <!-- 5 Golden Stars -->
+            <div class="flex items-center justify-center gap-1 mb-2 text-gold text-base">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+
+            <h3 id="reviewModalTitle" class="font-cinzel text-xl font-semibold tracking-wider text-gold-solid mb-2">
+                Draft Copied!
+            </h3>
+
+            <p class="text-xs sm:text-sm text-neutral-300 font-light leading-relaxed mb-5">
+                Your 5-star review draft is ready in your clipboard. Click below to open Google and paste it in one tap!
+            </p>
+
+            <!-- Primary CTA Button -->
+            <a
+                href="https://search.google.com/local/writereview?placeid=ChIJc6bQs0UDDTkR3xMrHrW0N4k"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gold w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-[0.04em] mb-2"
+            >
+                <span>Review us on Google</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+            </a>
+
+            <!-- Secondary Close Button -->
+            <button
+                id="modalCloseBtn"
+                type="button"
+                class="w-full py-2 rounded-full text-xs uppercase tracking-[0.16em] text-neutral-400 hover:text-gold-light transition-colors"
+            >
+                Close
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const GOOGLE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJc6bQs0UDDTkR3xMrHrW0N4k";
+
+        // 6 distinct, warm, ready-to-use 5-star review drafts for BINISHA Beauty Salon & Spa
+        const REVIEW_DRAFTS = [
+            {
+                category: "Hair Styling & Color",
+                text: "Absolutely thrilled with my hair transformation at Binisha! The stylist listened carefully to what I wanted and delivered the softest, most flattering color and cut. My hair feels healthy, shiny, and effortlessly styled."
+            },
+            {
+                category: "Bridal & Party Makeup",
+                text: "Binisha made me feel like royalty for my event! The makeup was luminous, flawless, and lasted comfortably all night without feeling heavy. Everyone kept complimenting the subtle glam and attention to detail."
+            },
+            {
+                category: "Luxury Facial & Skincare",
+                text: "The luxury facial at Binisha was pure bliss. From the soothing ambiance to the premium skincare products, every step felt deeply restorative. My skin walked out looking noticeably brighter, hydrated, and glowing."
+            },
+            {
+                category: "Manicure & Pedicure",
+                text: "Best spa manicure and pedicure experience I have had! The salon maintains impeccable hygiene, the massage was wonderfully relaxing, and my nail finish looks sleek and salon-fresh days later."
+            },
+            {
+                category: "Ambiance & Hospitality",
+                text: "Stepping into Binisha feels like a true luxury escape. The black-and-gold interiors are serene and spotless, and the entire staff greets you with genuine warmth and professionalism. Five stars every single visit!"
+            },
+            {
+                category: "Keratin & Hair Spa",
+                text: "I tried the keratin and hair spa treatment at Binisha and the results are incredible. My frizz is completely gone, my hair is silky smooth, and it saves me so much time styling every morning. Highly recommended!"
+            }
+        ];
+
+        // Dynamic footer year
+        const yearEl = document.getElementById("currentYear");
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Render the 6 Review Draft cards
+        const gridEl = document.getElementById("reviewCardsGrid");
+        REVIEW_DRAFTS.forEach((draft, idx) => {
+            const card = document.createElement("article");
+            card.className = "luxury-card rounded-xl p-4 flex flex-col justify-between";
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold/10 border border-gold/35 text-[10px] uppercase tracking-[0.12em] text-gold-light font-medium">
+                            ${draft.category}
+                        </span>
+                        <span class="text-gold text-xs tracking-widest" aria-label="5 stars">★★★★★</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-neutral-200 font-light leading-relaxed mb-3.5">
+                        “${draft.text}”
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    data-draft-index="${idx}"
+                    class="copy-draft-btn btn-gold w-full inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-[0.12em] cursor-pointer"
+                >
+                    <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span class="btn-label pointer-events-none">Copy Draft</span>
+                </button>
+            `;
+            gridEl.appendChild(card);
+        });
+
+        // Toast & Modal elements
+        const copiedToast = document.getElementById("copiedToast");
+        const reviewModal = document.getElementById("reviewModal");
+        const modalCloseBtn = document.getElementById("modalCloseBtn");
+        const modalCloseIcon = document.getElementById("modalCloseIcon");
+        let toastTimer = null;
+
+        function showCopiedToast() {
+            clearTimeout(toastTimer);
+            copiedToast.classList.add("toast-show");
+            toastTimer = setTimeout(() => {
+                copiedToast.classList.remove("toast-show");
+            }, 2400);
+        }
+
+        function openReviewModal() {
+            reviewModal.classList.add("modal-open");
+        }
+
+        function closeReviewModal() {
+            reviewModal.classList.remove("modal-open");
+        }
+
+        function showToastAndModal() {
+            showCopiedToast();
+            openReviewModal();
+        }
+
+        /**
+         * Bulletproof clipboard copy helper:
+         * 1. Attempts navigator.clipboard.writeText() in secure contexts.
+         * 2. Falls back to a temporary readonly textarea with iOS Safari
+         *    setSelectionRange support and document.execCommand('copy').
+         * 3. Never throws an uncaught error even in iframes, file://, or in-app browsers.
+         * 4. Immediately updates button text to 'Copied!' for 1.8s and shows toast + modal.
+         */
+        function copyText(text, btn) {
+            function onSuccess() {
+                if (btn) {
+                    const labelEl = btn.querySelector(".btn-label");
+                    if (labelEl) {
+                        const original = labelEl.dataset.originalText || labelEl.textContent;
+                        labelEl.dataset.originalText = original;
+                        labelEl.textContent = "Copied!";
+                        clearTimeout(btn._resetTimer);
+                        btn._resetTimer = setTimeout(() => {
+                            labelEl.textContent = original;
+                        }, 1800);
+                    }
+                }
+                showToastAndModal();
+            }
+
+            function fallbackCopy() {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.setAttribute("readonly", "");
+                textarea.style.position = "fixed";
+                textarea.style.top = "-9999px";
+                textarea.style.left = "-9999px";
+                document.body.appendChild(textarea);
+                try {
+                    textarea.focus();
+                    textarea.select();
+                    textarea.setSelectionRange(0, text.length); // iOS Safari support
+                    document.execCommand("copy");
+                } catch (err) {
+                    // Fail silently inside restricted contexts
+                } finally {
+                    if (textarea.parentNode) {
+                        document.body.removeChild(textarea);
+                    }
+                }
+                onSuccess();
+            }
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        // Attach delegated click handler to all 6 "Copy Draft" buttons
+        gridEl.addEventListener("click", (e) => {
+            const btn = e.target.closest(".copy-draft-btn");
+            if (!btn) return;
+            const index = Number(btn.getAttribute("data-draft-index"));
+            const draft = REVIEW_DRAFTS[index];
+            if (!draft) return;
+
+            copyText(draft.text, btn);
+        });
+
+        // Close modal actions
+        modalCloseBtn.addEventListener("click", closeReviewModal);
+        modalCloseIcon.addEventListener("click", closeReviewModal);
+        reviewModal.addEventListener("click", (e) => {
+            if (e.target === reviewModal) closeReviewModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") closeReviewModal();
+        });
+    </script>
+</body>
+</html>
